@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_dev_school_student_user,dev.school.student user,school.student,base.group_user,crud,
+acccess_school_student_book_user,dev.school.student.book user,school.student.book,base.group_user,crud,
