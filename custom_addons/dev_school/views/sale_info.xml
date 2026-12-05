@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Form View -->
+    <record id="view_sale_information_form" model="ir.ui.view">
+        <field name="name">sale.information.form</field>
+        <field name="model">sale.information</field>
+        <field name="arch" type="xml">
+            <form string="Sale Information">
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_partner"
+                            type="object"
+                            class="oe_stat_button">
+                            <i class="oi o_button_icon" data-icon="person" />
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Contact</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_sale_order"
+                            type="object"
+                            class="oe_stat_button">
+                            <i class="oi o_button_icon" data-icon="shopping_cart" />
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Sales Order</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group string="Contact Information">
+                        <field name="partner_id" string="Contact" />
+                        <field name="email" />
+                        <field name="phone" />
+                        <field name="street" />
+                        <field name="city" />
+                    </group>
+
+                    <group string="Sales Order Information">
+                        <field name="order_id" />
+                        <field name="date_order" />
+                        <field name="amount_untaxed" />
+                        <field name="amount_total" />
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_sale_information_list" model="ir.ui.view">
+        <field name="name">sale.information.list</field>
+        <field name="model">sale.information</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="order_id" />
+                <field name="date_order" />
+                <field name="amount_total" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sale_information" model="ir.actions.act_window">
+        <field name="name">Sale Information</field>
+        <field name="res_model">sale.information</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_sale_information"
+        name="Sale Information"
+        parent="menu_school_root"
+        action="action_sale_information"
+        sequence="3"
+    />
+
+</odoo>

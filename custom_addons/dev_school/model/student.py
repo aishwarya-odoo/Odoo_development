@@ -6,6 +6,7 @@ class SchoolStudent(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = "Student"
     _rec_name = "roll_no"
+    _order = "name desc"
 
     name = fields.Char(string="Name", required=True, tracking=True)
     roll_no = fields.Char(string="Roll No", required=True, tracking=True)
@@ -43,6 +44,7 @@ class SchoolStudent(models.Model):
         "res.partner", string="Emergency Contacts"
     )
     book_ids = fields.One2many("school.student.book", "student_id", string="Books")
+    notes_student = fields.Text(string="Notes for Student")
 
     def action_confirm_admission(self):
         for record in self:

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Teacher Form View -->
+    <record id="school_teacher_form_view" model="ir.ui.view">
+        <field name="name">school.teacher.form</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <form string="School Teacher">
+
+                <header>
+                    <button name="%(action_school_student)d"
+                            string="View Students"
+                            type="action"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+
+                    <group string="Teacher Details">
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="department"/>
+                    </group>
+
+                    <group string="Notes Details">
+                        <field name="note"/>
+                        <field name="date"/>
+                    </group>
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Teacher List View -->
+    <record id="school_teacher_list_view" model="ir.ui.view">
+        <field name="name">school.teacher.list</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="department"/>
+                <field name="note"/>
+                <field name="date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Teacher Action -->
+    <record id="school_teacher_action" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Teacher Menu -->
+    <menuitem
+        id="school_teacher_menu"
+        parent="menu_school_root"
+        name="Teachers"
+        action="school_teacher_action"
+    />
+
+</odoo>

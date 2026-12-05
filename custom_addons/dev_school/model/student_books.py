@@ -13,3 +13,4 @@ class SchoolStudentBook(models.Model):
     student_id = fields.Many2one(
         "school.student", string="Student", ondelete="cascade"
     )
+    notes_student = fields.Text(string="Notes for Student")
